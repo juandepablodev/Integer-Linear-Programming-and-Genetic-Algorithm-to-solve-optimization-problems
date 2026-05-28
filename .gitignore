@@ -1,0 +1,11 @@
+# Ignorar binarios compilados de Java
+bin/
+target/
+*.class
+
+# Ignorar la configuración interna del Workspace de Eclipse
+.metadata/
+
+# Ignorar archivos del sistema operativo
+.DS_Store
+Thumbs.db
