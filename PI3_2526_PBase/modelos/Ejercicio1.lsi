@@ -1,0 +1,28 @@
+head section
+
+Integer getNumCandidatos()
+Integer getPresupuestoMax()
+Integer getNumCualidades()
+
+Double getSueldoMin(Integer i)
+Integer getValoracion(Integer i)
+Boolean getTieneCualidad(Integer i, Integer j)
+Boolean getSonIncompatibles(Integer i, Integer j)
+
+Integer n = getNumCandidatos()
+Integer s = getPresupuestoMax()
+Integer m = getNumCualidades()
+
+goal section
+
+max sum(getValoracion(i) x[i] , i in 0 .. n) 
+
+constraints section
+
+sum(getSueldoMin(i) x[i] , i in 0 .. n) <= s
+sum(x[i] , i in 0 .. n | getTieneCualidad(i,j)) >= 1 , j in 0 .. m
+x[i] + x[j] <= 1 , i in 0 .. n , j in 0 .. n | getSonIncompatibles(i,j)  && i < j
+
+bin
+x[i], i in 0 .. n
+
