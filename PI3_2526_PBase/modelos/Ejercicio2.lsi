@@ -1,0 +1,35 @@
+head section
+
+Integer getTiempoProdTotal()
+Integer getTiempoElabTotal()
+Integer getNumComponentes()
+Integer getNumProductos()
+
+Integer getTiempoProdComp(Integer j)
+Integer getTiempoElabComp(Integer j)
+Double getPrecioProd(Integer i)
+Integer getUnidsSemanaProd(Integer i)
+
+Integer pt = getTiempoProdTotal()
+Integer pe = getTiempoElabTotal()
+Integer m = getNumComponentes()
+Integer n = getNumProductos()
+
+goal section
+
+max sum(getPrecioProd(i) x[i], i in 0 .. n)
+
+constraints section
+
+
+sum(getTiempoProdComp(j), j in 0 .. m) <= pt
+sum(getTiempoElabComp(j), j in 0 .. m) <= pt
+
+bounds section
+
+x[i] <= getUnidsSemanaProd(i), i in 0 .. n
+
+int
+
+x[i], i in 0 .. n
+
