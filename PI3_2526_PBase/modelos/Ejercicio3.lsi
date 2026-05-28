@@ -1,0 +1,37 @@
+head section
+Integer getNumElementos()
+Integer getNumContenedores()
+Integer getTamElemento(Integer i)
+Integer getTamContenedor(Integer j)
+Boolean getNoPuedeUbicarse(Integer i, Integer j)
+
+Integer n = getNumElementos()
+Integer m = getNumContenedores()
+
+goal section
+// OBJETIVO: Maximizar el número de contenedores totalmente ocupados (los "Chivatos" encendidos)
+max sum(y[j], j in 0 .. m)
+
+constraints section
+
+// R1: EL TRASTERO INVISIBLE
+// Un elemento solo puede ir, como máximo, a 1 caja. Si la suma da 0, ¡es que no se ha usado (se fue al trastero)!
+sum(x[i,j], j in 0 .. m) <= 1, i in 0 .. n
+
+// R2: EL POLICÍA DE ADUANAS (Incompatibilidades)
+// Podemos usar el filtro condicional "|" de la gramática LSI para atajar las incompatibilidades [8].
+x[i,j] = 0, i in 0 .. n, j in 0 .. m | getNoPuedeUbicarse(i,j)
+
+// R3: LA FÍSICA (Capacidad máxima de la caja)
+// La suma de los tamaños de los elementos metidos en j no puede superar la capacidad de j.
+sum(getTamElemento(i) x[i,j], i in 0 .. n) <= getTamContenedor(j), j in 0 .. m
+
+// R4: LA MAGIA DE PLE (Enlazar la asignación con el Chivato)
+// ¿Cómo obligamos a que y[j] solo sea 1 si la caja está llena?
+// Fórmula teórica: Suma de elementos >= Capacidad * y[j]
+// Como las variables deben estar a la izquierda y constantes a la derecha [7]:
+sum(getTamElemento(i) x[i,j], i in 0 .. n) - getTamContenedor(j) y[j] >= 0, j in 0 .. m
+
+bin
+x[i,j], i in 0 .. n, j in 0 .. m
+y[j], j in 0 .. m
